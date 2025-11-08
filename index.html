@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockHabits</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        // Menjadikan Montserrat sebagai font sans-serif default
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        // Mendefinisikan warna kustom untuk tema "Neon Putih Dingin"
+                        'neon-accent': '#00ffff', // Cyan terang untuk highlight utama
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* CSS Kustom untuk Efek Neon dan Gaya Khusus JS */
+        
+        .neon-text {
+            background-image: linear-gradient(to right, #38bdf8, #00ffff); 
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .neon-link:hover {
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.5); /* Cyan */
+        }
+        
+        /* Hapus gaya detail tersembunyi karena fungsionalitas ini diganti */
+        .hidden-detail {
+            display: none;
+        }
+
+        /* Gaya untuk area yang dapat diedit */
+        .editable-border {
+            padding: 2px;
+            border-radius: 4px;
+            cursor: text; /* Menunjukkan bahwa area dapat diklik untuk diedit */
+        }
+        
+        /* Gaya visual saat mode edit aktif */
+        .news-card.editing {
+            border: 2px solid #f97316 !important; /* Warna Orange untuk mode edit */
+            box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
+        }
+
+        .news-card.editing .news-title {
+            border-bottom: 1px solid #f97316;
+        }
+        
+        .news-card.editing .news-summary {
+            background-color: #27272a; /* bg-zinc-800 */
+        }
+        
+        /* highlight dipertahankan merah untuk berita yang baru ditambahkan */
+        .highlight {
+            border: 2px solid #ef4444 !important; 
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen flex flex-col"> 
+    
+    <header class="bg-gray-800 p-6 flex justify-between items-center shadow-lg relative">
+        <div class="flex items-center space-x-3">
+            <img src="image/stock-habits.png" alt="StockHabits Logo" class="h-10">
+            <span class="text-3xl font-bold neon-text">Stockhabits</span>
+        </div>
+
+        <button id="nav-toggle" class="lg:hidden text-white p-2 rounded-lg hover:bg-gray-700 transition duration-300 z-50">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+
+        <nav id="main-nav-menu" class="
+            hidden lg:flex                       
+            flex-col lg:flex-row                
+            absolute lg:static                  
+            top-20 left-0 w-full lg:w-auto      
+            bg-gray-900 lg:bg-transparent       
+            p-4 lg:p-0 space-y-4 lg:space-y-0 lg:space-x-6 
+            z-40 transition-all main-nav border-t lg:border-none
+        ">
+            <a href="index.html" class="text-lg text-white hover:text-neon-accent p-2 rounded-lg transition duration-300 neon-link block lg:inline-block text-center">Beranda</a>
+            <a href="layanan.html" class="text-lg text-white hover:text-neon-accent p-2 rounded-lg transition duration-300 neon-link block lg:inline-block text-center">Layanan</a>
+            <a href="tentang.html" class="text-lg text-white hover:text-neon-accent p-2 rounded-lg transition duration-300 neon-link block lg:inline-block text-center">Tentang</a>
+            <a href="kontak.html" class="text-lg text-white hover:text-neon-accent p-2 rounded-lg transition duration-300 neon-link block lg:inline-block text-center">Kontak</a>
+        </nav>
+    </header>   
+
+    <main class="flex flex-col lg:flex-row p-8 lg:space-x-8 space-y-8 lg:space-y-0 main-content flex-grow">
+        
+        <section class="lg:w-3/4 w-full flex-item-large">
+            <h2 class="text-4xl font-extrabold mb-6 text-neon-accent">Berita Utama</h2>
+            
+            <button id="add-news-btn" class="bg-blue-600 hover:bg-neon-accent hover:text-gray-900 text-white font-bold py-2 px-4 rounded-lg mb-6 transition duration-300 shadow-lg shadow-blue-500/50">
+               + Tambah Berita Baru
+            </button>
+            
+            <div class="flex flex-wrap gap-6 mt-4 news-grid">
+                
+                <article class="bg-gray-800 p-5 rounded-xl shadow-xl border-l-4 border-neon-accent flex-1 basis-full sm:basis-[calc(50%-12px)] min-w-[300px] hover:shadow-cyan-500/50 transition duration-300 news-card">
+                    <h3 class="news-title editable-border text-2xl font-semibold mb-3 text-white">Judul Berita Pertama</h3>
+                    <p class="news-summary editable-border text-gray-400">Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum, natus!.</p>
+                    <div class="mt-4 flex space-x-3">
+                        <button class="edit-btn text-yellow-400 hover:text-white font-medium transition">Edit</button>
+                        <button class="remove-btn bg-red-600 hover:bg-red-700 text-white font-medium py-1 px-3 rounded-md transition cursor-pointer">Hapus</button>
+                    </div>
+                    </article>
+
+                <article class="bg-gray-800 p-5 rounded-xl shadow-xl border-l-4 border-neon-accent flex-1 basis-full sm:basis-[calc(50%-12px)] min-w-[300px] hover:shadow-cyan-500/50 transition duration-300 news-card">
+                    <h3 class="news-title editable-border text-2xl font-semibold mb-3 text-white">Inovasi Teknologi Terbaru</h3>
+                    <p class="news-summary editable-border text-gray-400">Aperiam, in. Aliquam quaerat iure est quasi, nihil dolorum.</p>
+                    <div class="mt-4 flex space-x-3">
+                        <button class="edit-btn text-yellow-400 hover:text-white font-medium transition">Edit</button>
+                        <button class="remove-btn bg-red-600 hover:bg-red-700 text-white font-medium py-1 px-3 rounded-md transition cursor-pointer">Hapus</button>
+                    </div>
+                    </article>
+                
+                <article class="bg-gray-800 p-5 rounded-xl shadow-xl border-l-4 border-neon-accent flex-1 basis-full sm:basis-[calc(50%-12px)] min-w-[300px] hover:shadow-cyan-500/50 transition duration-300 news-card">
+                    <h3 class="news-title editable-border text-2xl font-semibold mb-3 text-white">Analisis Pasar Global</h3>
+                    <p class="news-summary editable-border text-gray-400">Laboriosam quos, autem id iusto debitis earum animi.</p>
+                    <div class="mt-4 flex space-x-3">
+                        <button class="edit-btn text-yellow-400 hover:text-white font-medium transition">Edit</button>
+                        <button class="remove-btn bg-red-600 hover:bg-red-700 text-white font-medium py-1 px-3 rounded-md transition cursor-pointer">Hapus</button>
+                    </div>
+                    </article>
+
+                <article class="bg-gray-800 p-5 rounded-xl shadow-xl border-l-4 border-neon-accent flex-1 basis-full sm:basis-[calc(50%-12px)] min-w-[300px] hover:shadow-cyan-500/50 transition duration-300 news-card">
+                    <h3 class="news-title editable-border text-2xl font-semibold mb-3 text-white">Pembaruan Komunitas</h3>
+                    <p class="news-summary editable-border text-gray-400">Voluptatem, nemo. Exercitationem, sint voluptatum. Necessitatibus, eaque.</p>
+                    <div class="mt-4 flex space-x-3">
+                        <button class="edit-btn text-yellow-400 hover:text-white font-medium transition">Edit</button>
+                        <button class="remove-btn bg-red-600 hover:bg-red-700 text-white font-medium py-1 px-3 rounded-md transition cursor-pointer">Hapus</button>
+                    </div>
+                    </article>
+            </div>
+        </section>
+
+        <aside class="lg:w-1/4 w-full bg-gray-800 p-6 rounded-xl shadow-xl border border-blue-900 flex-item-small">
+            <div id="market-data">
+                <p class="text-gray-400 mb-4">Memuat Data Pasar...</p>
+            </div>
+
+        <hr class="border-gray-700 my-6">
+
+        <h3 class="text-2xl font-bold mb-4 text-white">Top Trending Articles</h3>
+        
+        <button id="add-trending-btn" class="bg-indigo-600 hover:bg-neon-accent hover:text-gray-900 text-white font-bold py-1 px-3 rounded-md mb-4 transition duration-300">
+            + Tambah Article
+        </button>
+
+        <div id="trending-articles-container" class="space-y-6">
+            
+            <div class="trending-item flex items-start space-x-3 bg-gray-800 p-3 rounded-lg border border-transparent transition duration-300">
+                <img src="image/ihsg-logo.png" alt="IHSG Logo" class="w-12 h-12 rounded-full object-cover border border-cyan-500 p-[1px] trending-logo">
+                <div class="flex-1">
+                    <p class="trending-category text-sm text-gray-400">IHSG Update</p>
+                    <a href="#" class="trending-title editable-border text-white hover:text-neon-accent font-medium leading-snug transition duration-300">
+                        IHSG Anjlok 1,95% di Pertengahan Oktober: Saham Big Cap dan Sentimen Global Jadi Pemicu
+                    </a>
+                    <div class="trending-controls mt-2 flex space-x-2">
+                         <button class="edit-trending-btn text-yellow-400 hover:text-white font-medium text-sm transition">Edit</button>
+                         <button class="remove-trending-btn bg-red-600 hover:bg-red-700 text-white font-medium text-xs py-0.5 px-2 rounded-md transition cursor-pointer">Hapus</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trending-item flex items-start space-x-3 bg-gray-800 p-3 rounded-lg border border-transparent transition duration-300">
+                <img src="image/bbri-logo.png" alt="BBRI Logo" class="w-12 h-12 rounded-full object-cover border border-cyan-500 p-[1px] trending-logo">
+                <div class="flex-1">
+                    <p class="trending-category text-sm text-gray-400">Keuangan</p>
+                    <a href="#" class="trending-title editable-border text-white hover:text-neon-accent font-medium leading-snug transition duration-300">
+                        Asing Net Sell Jumbo Rp1,4 T di BEI, Saham BBRI dan BMRI Kena Pukulan Keras
+                    </a>
+                    <div class="trending-controls mt-2 flex space-x-2">
+                         <button class="edit-trending-btn text-yellow-400 hover:text-white font-medium text-sm transition">Edit</button>
+                         <button class="remove-trending-btn bg-red-600 hover:bg-red-700 text-white font-medium text-xs py-0.5 px-2 rounded-md transition cursor-pointer">Hapus</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trending-item flex items-start space-x-3 bg-gray-800 p-3 rounded-lg border border-transparent transition duration-300">
+                <img src="image/tins-logo.png" alt="TINS Logo" class="w-12 h-12 rounded-full object-cover border border-cyan-500 p-[1px] trending-logo">
+                <div class="flex-1">
+                    <p class="trending-category text-sm text-gray-400">Komoditas</p>
+                    <a href="#" class="trending-title editable-border text-white hover:text-neon-accent font-medium leading-snug transition duration-300">
+                        Prabowo Serahkan Harta Karun ke Timah (TINS): Kinerja Emiten Komoditas Melesat
+                    </a>
+                    <div class="trending-controls mt-2 flex space-x-2">
+                         <button class="edit-trending-btn text-yellow-400 hover:text-white font-medium text-sm transition">Edit</button>
+                         <button class="remove-trending-btn bg-red-600 hover:bg-red-700 text-white font-medium text-xs py-0.5 px-2 rounded-md transition cursor-pointer">Hapus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </aside>
+
+    </main>
+
+    <footer class="bg-gray-800 p-4 mt-0 flex justify-between items-center text-sm shadow-inner border-t border-cyan-700 main-footer">
+        <p>&copy; 2025 StockHabits.</p>
+        <div class="space-x-4">
+            <a href="#premium-section" id="link-premium" class="text-neon-accent hover:text-white transition">Premium</a>
+            
+            <a href="#" id="footer-link" class="text-neon-accent hover:text-white transition">Kebijakan Privasi</a>
+            
+            <a href="#" class="text-neon-accent hover:text-white transition">Persyaratan Layanan</a>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

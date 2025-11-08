@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - StockHabits</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        'neon-accent': '#00ffff',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .neon-text {
+            background-image: linear-gradient(to right, #38bdf8, #00ffff); 
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .neon-link:hover {
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.5); 
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen">
+    
+    <header class="bg-gray-800 p-6 flex justify-between items-center shadow-lg relative">
+        <div class="flex items-center space-x-3">
+            <img src="image/stock-habits.png" alt="StockHabits Logo" class="h-10">
+            <span class="text-3xl font-bold neon-text">Stockhabits</span>
+        </div>
+
+        <button id="nav-toggle" class="lg:hidden text-white p-2 rounded-lg hover:bg-gray-700 transition duration-300 z-50">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+
+        <nav id="main-nav-menu" class="
+            hidden lg:flex                       /* Default hidden, muncul sebagai flex di desktop */
+            flex-col lg:flex-row                /* Tumpuk di mobile, sejajar di desktop */
+            absolute lg:static                  /* Absolut di mobile, static di desktop (normal) */
+            top-20 left-0 w-full lg:w-auto      /* Posisi mobile full-width, di desktop auto width */
+            bg-gray-900 lg:bg-transparent       /* Latar belakang mobile gelap, desktop transparan */
+            p-4 lg:p-0 space-y-4 lg:space-y-0 lg:space-x-6 
+            z-40 transition-all main-nav border-t lg:border-none
+        ">
+            <a href="index.html" class="text-lg text-white hover:text-neon-accent p-2 rounded-lg transition duration-300 neon-link block lg:inline-block text-center">Beranda</a>
+            <a href="layanan.html" class="text-lg text-white hover:text-neon-accent p-2 rounded-lg transition duration-300 neon-link block lg:inline-block text-center">Layanan</a>
+            <a href="tentang.html" class="text-lg text-white hover:text-neon-accent p-2 rounded-lg transition duration-300 neon-link block lg:inline-block text-center">Tentang</a>
+            <a href="kontak.html" class="text-lg text-white hover:text-neon-accent p-2 rounded-lg transition duration-300 neon-link block lg:inline-block text-center">Kontak</a>
+        </nav>
+    </header>
+
+    <main class="p-8 max-w-5xl mx-auto bg-gray-800 rounded-xl shadow-2xl mt-10 border border-blue-900">
+        <h1 class="text-5xl font-extrabold mb-8 neon-text">Mengenal StockHabits</h1>
+
+        <section class="mb-10 border-b border-gray-700 pb-6">
+            <h2 class="text-3xl font-semibold mb-6 text-white">Pendiri StockHabits</h2>
+            <div class="flex flex-col md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-8">
+                <div class="w-32 h-32 rounded-full overflow-hidden flex-shrink-0 border-4 border-neon-accent shadow-lg flex items-center justify-center">
+                    <img src="image/Eko-Founder.jpg" alt="Foto Pendiri" class="object-cover w-full h-full">
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold text-neon-accent mb-2">Eko Muhammad Rizki</h3>
+                    <p class="text-lg font-medium text-gray-300 mb-3">Founder & CEO StockHabits</p>
+                    <p class="text-gray-400 leading-relaxed text-justify">
+                        Eko Muhammad Rizki adalah seorang profesional di bidang Sistem dan teknologi informasi. Sebagai pendiri StockHabits, Eko memiliki visi untuk menciptakan platform yang memberdayakan investor ritel dengan alat dan data yang setara dengan institusi besar. Dengan latar belakang di pengembangan perangkat lunak dan analisis data, Eko berkomitmen untuk menyediakan solusi inovatif yang membantu pengguna membuat keputusan investasi yang lebih baik.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section class="mb-10 border-b border-gray-700 pb-6">
+            <h2 class="text-3xl font-semibold mb-4 text-white">Visi Kami</h2>
+            <p class="text-gray-400 leading-relaxed">
+                Menjadi platform terdepan yang mendemokratisasikan akses ke data pasar saham, memberdayakan setiap investor ritel dengan alat dan pengetahuan yang setara dengan profesional institusional.
+            </p>
+        </section>
+
+        <section class="mb-10 border-b border-gray-700 pb-6">
+            <h2 class="text-3xl font-semibold mb-4 text-white">Misi Kami</h2>
+            <ul class="list-disc list-inside space-y-3 text-gray-400 ml-4">
+                <li>Menyediakan data pasar yang akurat dan real-time.</li>
+                <li>Menciptakan antarmuka yang intuitif dan mudah digunakan.</li>
+                <li>Membangun komunitas investor yang saling mendukung dan berbagi wawasan.</li>
+                <li>Mendorong pengambilan keputusan investasi yang berbasis data, bukan emosi.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="text-3xl font-semibold mb-4 text-white">Filosofi Investasi</h2>
+            <p class="text-gray-400 leading-relaxed">
+                Di StockHabits, kami percaya bahwa konsistensi dan disiplin adalah kunci kesuksesan jangka panjang. Kami membantu pengguna membangun kebiasaan investasi yang kuat, dengan fokus pada analisis fundamental yang solid dan manajemen risiko yang terukur.
+            </p>
+            <blockquote class="mt-6 p-4 border-l-4 border-neon-accent bg-gray-700/50 text-gray-300 italic">
+                "Investasi bukanlah tentang mengalahkan pasar, tapi tentang mencapai tujuan finansial Anda secara konsisten."
+            </blockquote>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 p-4 mt-10 flex justify-between items-center text-sm shadow-inner border-t border-cyan-700 main-footer">
+        <p>&copy; 2025 StockHabits.</p>
+        <div class="space-x-4">
+            <a href="#premium-section" id="link-premium" class="text-neon-accent hover:text-white transition">Premium</a>
+            <a href="#" id="footer-link" class="text-neon-accent hover:text-white transition">Kebijakan Privasi</a>
+            <a href="#" class="text-neon-accent hover:text-white transition">Persyaratan Layanan</a>
+        </div>
+    </footer>
+<script src="script.js"></script>
+</body>
+</html>

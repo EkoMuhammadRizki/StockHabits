@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan - StockHabits</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        'neon-accent': '#00ffff',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .neon-text {
+            background-image: linear-gradient(to right, #38bdf8, #00ffff); 
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .neon-link:hover {
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.5); 
+        }
+
+        /* Gaya Khusus untuk Layanan */
+        .feature-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen">
+    
+    <header class="bg-gray-800 p-6 flex justify-between items-center shadow-lg relative">
+        <div class="flex items-center space-x-3">
+            <img src="image/stock-habits.png" alt="StockHabits Logo" class="h-10">
+            <span class="text-3xl font-bold neon-text">Stockhabits</span>
+        </div>
+
+        <button id="nav-toggle" class="lg:hidden text-white p-2 rounded-lg hover:bg-gray-700 transition duration-300 z-50">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+
+        <nav id="main-nav-menu" class="
+            hidden lg:flex                       /* Default hidden, muncul sebagai flex di desktop */
+            flex-col lg:flex-row                /* Tumpuk di mobile, sejajar di desktop */
+            absolute lg:static                  /* Absolut di mobile, static di desktop (normal) */
+            top-20 left-0 w-full lg:w-auto      /* Posisi mobile full-width, di desktop auto width */
+            bg-gray-900 lg:bg-transparent       /* Latar belakang mobile gelap, desktop transparan */
+            p-4 lg:p-0 space-y-4 lg:space-y-0 lg:space-x-6 
+            z-40 transition-all main-nav border-t lg:border-none
+        ">
+            <a href="index.html" class="text-lg text-white hover:text-neon-accent p-2 rounded-lg transition duration-300 neon-link block lg:inline-block text-center">Beranda</a>
+            <a href="layanan.html" class="text-lg text-white hover:text-neon-accent p-2 rounded-lg transition duration-300 neon-link block lg:inline-block text-center">Layanan</a>
+            <a href="tentang.html" class="text-lg text-white hover:text-neon-accent p-2 rounded-lg transition duration-300 neon-link block lg:inline-block text-center">Tentang</a>
+            <a href="kontak.html" class="text-lg text-white hover:text-neon-accent p-2 rounded-lg transition duration-300 neon-link block lg:inline-block text-center">Kontak</a>
+        </nav>
+    </header>
+
+    <main class="p-8 max-w-7xl mx-auto">
+        <h1 class="text-5xl font-extrabold mb-10 neon-text border-b-4 border-cyan-700 pb-3">Layanan Unggulan Kami</h1>
+
+        <p class="text-xl text-gray-300 mb-12">
+            Kami menyediakan alat dan analisis canggih yang dirancang untuk membantu investor ritel membuat keputusan yang lebih cerdas dan terinformasi di pasar saham global.
+        </p>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="bg-gray-800 p-6 rounded-xl shadow-2xl border border-gray-700 feature-card">
+                <div class="text-4xl text-neon-accent mb-4">📈</div>
+                <h3 class="text-2xl font-semibold mb-3 text-white">Data Pasar Real-Time</h3>
+                <p class="text-gray-400">Akses langsung ke harga saham, volume perdagangan, dan indikator pasar utama tanpa jeda. Pastikan Anda selalu selangkah di depan.</p>
+                <a href="#" class="mt-4 inline-block text-blue-400 hover:text-neon-accent font-medium">Pelajari Lebih Lanjut &rarr;</a>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-xl shadow-2xl border border-gray-700 feature-card">
+                <div class="text-4xl text-neon-accent mb-4">💰</div>
+                <h3 class="text-2xl font-semibold mb-3 text-white">Analisis Fundamental</h3>
+                <p class="text-gray-400">Laporan keuangan, rasio valuasi, dan profil perusahaan yang mendalam. Temukan nilai tersembunyi dengan data yang terstruktur.</p>
+                <a href="#" class="mt-4 inline-block text-blue-400 hover:text-neon-accent font-medium">Pelajari Lebih Lanjut &rarr;</a>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-xl shadow-2xl border border-gray-700 feature-card">
+                <div class="text-4xl text-neon-accent mb-4">🔎</div>
+                <h3 class="text-2xl font-semibold mb-3 text-white">Advanced Stock Screener</h3>
+                <p class="text-gray-400">Saring ribuan saham berdasarkan kriteria teknikal dan fundamental kustom Anda sendiri. Temukan peluang investasi yang presisi.</p>
+                <a href="#" class="mt-4 inline-block text-blue-400 hover:text-neon-accent font-medium">Pelajari Lebih Lanjut &rarr;</a>
+            </div>
+            
+        </div>
+        
+        <section class="mt-16 bg-gray-800 p-8 rounded-xl shadow-2xl border border-neon-accent/50 text-center">
+            <h2 class="text-3xl font-bold mb-4 neon-text">Siap Mengambil Keputusan Terbaik?</h2>
+            <p class="text-gray-400 mb-6">Upgrade ke akun Premium kami untuk akses ke semua fitur eksklusif.</p>
+            <a href="#premium" class="inline-block bg-neon-accent text-gray-900 font-extrabold py-3 px-8 rounded-lg text-lg hover:bg-white transition duration-300 shadow-xl shadow-cyan-500/50">
+                Lihat Paket Premium
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 p-4 mt-10 flex justify-between items-center text-sm shadow-inner border-t border-cyan-700 main-footer">
+        <p>&copy; 2025 StockHabits.</p>
+        <div class="space-x-4">
+            <a href="#premium-section" id="link-premium" class="text-neon-accent hover:text-white transition">Premium</a>
+            <a href="#" id="footer-link" class="text-neon-accent hover:text-white transition">Kebijakan Privasi</a>
+            <a href="#" class="text-neon-accent hover:text-white transition">Persyaratan Layanan</a>
+        </div>
+    </footer>
+<script src="script.js"></script>    
+</body>
+</html>
